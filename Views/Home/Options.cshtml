@@ -1,0 +1,69 @@
+@{
+  ViewData["Title"] = "Options";
+}
+
+<div class="flex flex-col bg-[#D8D2CF] min-h-screen w-full">
+  <div class="relative flex items-center justify-center px-16 py-5">
+    <h1 class="text-center font-mono text-5xl font-extrabold text-[#2E3604]">
+      Options page
+    </h1>
+
+    <a href="/Home" aria-label="Options" id="optBtn"
+      class="absolute left-4 top-1/2 inline-flex size-15 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl bg-[#EFEAE4] text-[#4E5E07] shadow-sm transition hover:bg-[#E19D29] hover:text-[#2E3604]">
+      <svg viewBox="0 0 24 24" class="size-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m12 19-7-7 7-7"/>
+        <path d="M19 12H5"/>
+      </svg>
+    </a>
+  </div>
+  <hr class="border-t border-[#2E3604]"/>
+
+  <div class="flex justify-between p-8 ">
+    <ul id="turnListOpt" class="rounded-2xl border-2 w-2/5 aspect-square bg-[#EFEAE4] space-y-2 overflow-y-auto overflow-x-hidden p-4 text-center text-4xl font-bold font-sans scrollbar-thin [scrollbar-color:#4E5E0780_transparent]">
+    </ul>
+    <div id="optionsList" class="w-2/5 space-y-2 p-4 text-center text-4xl font-bold font-sans">
+      <div id="newMoveBtn" type="button" class="shrink-0 w-auto h-auto rounded-xl p-1 bg-[#F7F3EE] text-[#2E3604] border-2 border-[#4E5E07]/10 shadow-sm disabled:opacity-40 cursor-pointer select-none hover:border-[#E19D29]/60 hover:bg-[#F6E3BE]">
+        New move
+      </div>
+      <div id="applyBtn" type="button" class="shrink-0 w-auto h-auto rounded-xl p-1 bg-[#F7F3EE]  text-[#2E3604] hover:bg-[#d18f1f] disabled:opacity-40 cursor-pointer select-none border-2 border-[#c9861a]">
+        Apply changes
+      </div>
+      <p id="applyWarn" class="hidden text-sm font-medium text-[#B4552F]"></p>
+    </div>
+  </div>
+  
+</div>
+
+<dialog id="confirmDialog"
+  class="m-auto w-80 rounded-2xl border border-[#4E5E07]/10 bg-[#EFEAE4] p-6 text-[#2E3604] shadow-xl backdrop:bg-[#2E3604]/40">
+  <p id="confirmText" class="text-base font-medium">Delete this move?</p>
+  <p class="mt-1 text-sm text-[#4E5E07]/60">This cannot be undone.</p>
+  <div class="mt-6 flex justify-end gap-2">
+    <button id="cancelDelete" type="button"
+      class="h-10 cursor-pointer rounded-xl px-4 text-sm font-medium text-[#4E5E07]/70 transition hover:bg-[#4E5E07]/10 hover:text-[#2E3604]">
+      Cancel
+    </button>
+    <button id="confirmDelete" type="button"
+      class="h-10 cursor-pointer rounded-xl bg-[#B4552F] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9d4826] active:scale-[0.98]">
+      Delete
+    </button>
+  </div>
+</dialog>
+
+<dialog id="renameDialog"
+  class="m-auto w-80 rounded-2xl border border-[#4E5E07]/10 bg-[#EFEAE4] p-6 text-[#2E3604] shadow-xl backdrop:bg-[#2E3604]/40">
+  <p class="text-xl font-semibold">Edit mode</p>
+  <input id="renameText" class="mt-2 text-xl text-[#4E5E07] outline-none focus:outline-none">
+  <div class="mt-6 flex justify-end gap-2">
+    <button id="cancelEdit" type="button"
+      class="h-10 cursor-pointer rounded-xl px-4 text-sm font-medium text-[#4E5E07] transition hover:bg-[#4E5E07]/10 hover:text-[#2E3604]">
+      Cancel
+    </button>
+    <button id="confirmEdit" type="button"
+      class="h-10 cursor-pointer rounded-xl bg-[#485605] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#657708] active:scale-[0.98]">
+      Apply
+    </button>
+  </div>
+</dialog>
+
+<script type="module" src="~/js/options.js" asp-append-version="true"></script>

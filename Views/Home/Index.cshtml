@@ -1,0 +1,50 @@
+﻿
+<div class="relative flex flex-col bg-[#D8D2CF] min-h-screen w-full font-sans font-bold">
+  <div class="relative flex items-center justify-center px-16 py-5">
+    <h1 id="mainText" class="text-center font-mono text-5xl font-extrabold text-[#2E3604]">
+      Your turn. Choose wisely!
+    </h1>
+
+    <a href="/Home/Options" aria-label="Options" id="optBtn"
+      class="absolute right-4 top-1/2 inline-flex size-15 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl bg-[#EFEAE4] text-[#4E5E07] shadow-sm transition hover:bg-[#E19D29] hover:text-[#2E3604]">
+      <svg viewBox="0 0 24 24" class="size-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </a>
+  </div>
+
+  <div id="field" class="flex flex-col items-center absolute left-1/2 top-1/2 h-[70vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#E19D29] bg-[#F6E3BE]">
+    <div id="botField" class="flex-1 h-30 w-80 border-2 bg-[#EFEAE4]/30 rounded-2xl absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="pointer-events-none h-1.5 w-full bg-[#4E5E07]/30 absolute top-1/2"></div>
+    <div id="playerField" class="flex-1 h-30 w-80 border-2 bg-[#EFEAE4]/30 rounded-2xl absolute left-1/2 top-3/4 -translate-x-1/2 -translate-y-1/2"></div>
+  </div>
+
+  <div class="flex items-center mt-auto mb-8 h-14 w-full justify-between"> 
+    <button id="prevBtn" type="button" class="shrink-0 h-full w-auto bg-[#D8D2CF] flex items-center justify-center hover:bg-[#E19D29] disabled:opacity-20 cursor-pointer">
+      <svg viewBox="0 0 20 20" class="w-16 h-15" fill="none" stroke="#4E5E07" stroke-width="3">
+        <path d="M 13 4 L 7 10 L 13 16"" stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <ul id="turnList" class="flex space-x-5 overflow-x-auto overflow-y-hidden scrollbar-none justify-center-safe text-4xl select-none">
+    </ul>
+    <button id="nextBtn" type="button" class="shrink-0 h-full w-auto bg-[#D8D2CF] flex items-center justify-center hover:bg-[#E19D29] disabled:opacity-20 cursor-pointer">
+      <svg viewBox="0 0 20 20" class="w-16 h-15" fill="none" stroke="#4E5E07" stroke-width="3">
+        <path d="M 7 4 L 13 10 L 7 16" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<dialog id="resolveDialog"
+  class="m-auto w-120 h-fit rounded-2xl border border-[#4E5E07]/10 bg-[#EFEAE4] p-6 text-[#2E3604] shadow-xl">
+  <div class="flex flex-col justify-between items-center gap-2 h-full">
+    <p id="resolveText" class="text-3xl font-bold">You won! Congratulations!</p>
+    <button id="againBtn" type="button"
+      class="h-12 w-full mt-3 cursor-pointer rounded-xl bg-[#B4552F] text-2xl font-semibold text-white shadow-sm transition hover:bg-[#9d4826] active:scale-[0.98]">
+      Play again
+    </button>
+  </div>
+</dialog>
+
+<script src="~/js/site.js" asp-append-version="true"></script>
