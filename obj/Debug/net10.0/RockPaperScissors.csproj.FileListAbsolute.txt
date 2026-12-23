@@ -96,6 +96,7 @@
 /home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/bin/Debug/net10.0/package-lock.json
 /home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/bin/Debug/net10.0/package.json
 /home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/obj/Debug/net10.0/compressed/lutsdsyt60-{0}-s2nrpejjgi-s2nrpejjgi.gz
-/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/obj/Debug/net10.0/compressed/k3blhmev2z-{0}-bn2i5p1awy-bn2i5p1awy.gz
-/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/obj/Debug/net10.0/compressed/vllcs2eoiq-{0}-hsffyq7biu-hsffyq7biu.gz
-/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/obj/Debug/net10.0/compressed/tmf324e4k8-{0}-uqfakz3nzo-uqfakz3nzo.gz
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/obj/Debug/net10.0/RockPaperScissors.sourcelink.json
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/obj/Debug/net10.0/compressed/k3blhmev2z-{0}-toypwt1jlk-toypwt1jlk.gz
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/obj/Debug/net10.0/compressed/vllcs2eoiq-{0}-axxuohrlo3-axxuohrlo3.gz
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/obj/Debug/net10.0/compressed/tmf324e4k8-{0}-2mgpu7gryi-2mgpu7gryi.gz

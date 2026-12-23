@@ -4,6 +4,7 @@
     <h1 id="mainText" class="text-center font-mono text-5xl font-extrabold text-[#2E3604]">
       Your turn. Choose wisely!
     </h1>
+    
 
     <a href="/Home/Options" aria-label="Options" id="optBtn"
       class="absolute right-4 top-1/2 inline-flex size-15 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl bg-[#EFEAE4] text-[#4E5E07] shadow-sm transition hover:bg-[#E19D29] hover:text-[#2E3604]">
@@ -13,6 +14,9 @@
       </svg>
     </a>
   </div>
+  <p class="px-8 text-center font-mono text-lg break-all text-[#4E5E07]/70">
+    Computer committed: <span id="commitText">None</span>
+  </p>
 
   <div id="field" class="flex flex-col items-center absolute left-1/2 top-1/2 h-[70vmin] w-[120vmin] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#E19D29] bg-[#F6E3BE]">
     <div id="botField" class="flex-1 h-30 w-80 border-2 bg-[#EFEAE4]/30 rounded-2xl absolute left-1/2 top-1/4 -translate-x-1/2 -translate-y-1/2"></div>
@@ -37,9 +41,15 @@
 </div>
 
 <dialog id="resolveDialog"
-  class="m-auto w-120 h-fit rounded-2xl border border-[#4E5E07]/10 bg-[#EFEAE4] p-6 text-[#2E3604] shadow-xl">
+  class="m-auto w-120 h-fit rounded-2xl border border-[#4E5E07]/10 bg-[#EFEAE4] p-3 text-[#2E3604] shadow-xl">
   <div class="flex flex-col justify-between items-center gap-2 h-full">
     <p id="resolveText" class="text-3xl font-bold">You won! Congratulations!</p>
+      <div class="flex flex-col itmes-start pl-5 justify-center mt-2 space-y-1 border-t border-[#4E5E07]/10 pt-3 text-left text-sm w-full">
+      <p>Your move: <span id="playerMoveText" class="font-semibold"></span></p>
+      <p>Computer move: <span id="botMoveText" class="font-semibold"></span></p>
+      <p class="text-xs text-[#4E5E07]/70">Key: <span id="keyText" class="font-mono break-all"></span></p>
+      <p class="text-xs text-[#4E5E07]/70">Commitment: <span id="dialogCommitText" class="font-mono break-all"></span></p>
+    </div>
     <button id="againBtn" type="button"
       class="h-12 w-full mt-3 cursor-pointer rounded-xl bg-[#B4552F] text-2xl font-semibold text-white shadow-sm transition hover:bg-[#9d4826] active:scale-[0.98]">
       Play again

@@ -1,0 +1,9 @@
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/publish/RockPaperScissors
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/publish/appsettings.Development.json
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/publish/appsettings.json
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/publish/package-lock.json
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/publish/package.json
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/publish/RockPaperScissors.dll
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/publish/RockPaperScissors.deps.json
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/publish/RockPaperScissors.runtimeconfig.json
+/home/soriq/Documents/ITransition/Tasks/4/RockPaperScissors/publish/RockPaperScissors.pdb

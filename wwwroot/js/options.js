@@ -3,7 +3,7 @@ import { generate } from "https://esm.sh/random-words";
 const turnListOpt = document.getElementById('turnListOpt');
 const newMoveBtn = document.getElementById('newMoveBtn');
 const applyBtn = document.getElementById('applyBtn');
-const DEFAULT_TURNS = ['Rock', 'Paper', 'Scissors', 'BlackHole', 'Water'];
+const DEFAULT_TURNS = ['Paper', 'Rock', 'Scissors'];
 
 const KEY = 'rps:turns';
 
@@ -70,10 +70,6 @@ function pushNewMove(initName){
   turnListOpt.append(liTurn);
 }
 
-function refreshApplyBtn(){
-
-}
-
 let turnsArrayOpt = loadTurns() ?? [...DEFAULT_TURNS];
 for(let i = 0; i < turnsArrayOpt.length; i++){
     pushNewMove(turnsArrayOpt[i]);
@@ -95,10 +91,7 @@ turnListOpt.addEventListener('click', (e) => {
 
 document.getElementById('confirmDelete').addEventListener('click', () => {
   if(pendingLi){
-    const index = [...turnListOpt.children].indexOf(pendingLi);
     pendingLi.remove();
-    turnsArrayOpt.splice(index, 1);
-    saveTurns(turnsArrayOpt);
     pendingLi = null;
     dialog.close();
   }
@@ -112,9 +105,12 @@ document.getElementById('cancelDelete').addEventListener('click', () => {
 
 const renameDialog = document.getElementById('renameDialog');
 const renameText = document.getElementById('renameText');
+const editValidation = document.getElementById('editValidation');
 turnListOpt.addEventListener('click', (e) => {
   const btn = e.target.closest('#editBtn');
   if (!btn) return;
+
+  editValidation.classList.add('hidden');
 
   pendingLi = btn.closest('li');
   const targetMoveText = pendingLi.querySelector('#moveName');
@@ -124,13 +120,34 @@ turnListOpt.addEventListener('click', (e) => {
 
 document.getElementById('confirmEdit').addEventListener('click', () => {
   if(pendingLi){
-    const newName = renameText.value;
+    const curList = readTurnsFromDom();
+    const newName = renameText.value.trim();
+
+    if (!newName) return;
+    if(curList.indexOf(newName) >= 0){
+      editValidation.classList.remove('hidden');
+      editValidation.textContent = "That move's already in your kit";
+      return;
+    }
     const index = [...turnListOpt.children].indexOf(pendingLi);
-    turnsArrayOpt[index] = newName;
-    [...turnListOpt.children][index].querySelector('#moveName').textContent = newName;
-    saveTurns(turnsArrayOpt);
+    const oldMove = pendingLi.querySelector('#moveName');
+    oldMove.textContent = newName;
+    pendingLi.dataset.name = newName;
+    
     pendingLi = null;
     renameDialog.close();
+  }
+})
+
+renameText.addEventListener('input', () => {
+  const value = renameText.value.trim();
+  if(value.length === 0){
+    confirmEdit.disabled = 1;
+    confirmEdit.classList.add('opacity-15')
+  }else{
+    confirmEdit.disabled = 0;
+    confirmEdit.classList.remove('opacity-15')
+    editValidation.classList.add('hidden');
   }
 })
 
@@ -162,7 +179,6 @@ turnListOpt.addEventListener('dragover', e => {
 turnListOpt.addEventListener('dragend', e => {
   dragged.classList.remove('opacity-40');
   dragged = null;
-  saveTurns(readTurnsFromDom());
 })
 
 newMoveBtn.addEventListener('click', () => {
@@ -176,8 +192,7 @@ applyBtn.addEventListener('click', () => {
   const applyWarn = document.getElementById('applyWarn');
   if(curTurns.length % 2 == 0 || curTurns.length < 3){
     applyWarn.classList.remove('hidden');
-    applyWarn.textContent = "The count of moves must be odd and more than 3, so every move wins and loses the same number of times.";
-    applyBtn.classList.add('disabled');
+    applyWarn.textContent = "The count of moves must be odd and >= 3, so every move wins and loses the same number of times.";
     applyBtn.animate(
       [{ translate: '0' }, { translate: '-6px' }, { translate: '6px' }, { translate: '0' }],
       { duration: 220, easing: 'ease-in-out' }
@@ -198,6 +213,8 @@ applyBtn.addEventListener('click', () => {
 
   saveTurns(curTurns);
 })
+
+
 
 
 

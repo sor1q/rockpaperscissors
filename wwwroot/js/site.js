@@ -6,8 +6,9 @@ const playerField = document.getElementById('playerField');
 const botField = document.getElementById('botField');
 const mainText = document.getElementById('mainText');
 const resolveDialog = document.getElementById('resolveDialog');
+const commitText = document.getElementById('commitText');
 
-const DEFAULT_TURNS = ['Rock', 'Paper', 'Scissors', 'BlackHole', 'Water'];
+const DEFAULT_TURNS = ['Rock', 'Paper', 'Scissors'];
 const saved = JSON.parse(localStorage.getItem('rps:turns') ?? 'null');
 let turnsArray = Array.isArray(saved) ? saved : DEFAULT_TURNS;
 
@@ -21,8 +22,47 @@ const game = {
   phase: 'player', // player, bot
   playerMove: null,
   botMove: null,
-  result: null // player, bot, draw
+  result: null, // player, bot, draw
+  botKey: null,
+  botCommit: null,
 };
+
+async function hmacHex(key, message){
+  const enc = new TextEncoder();
+  const cryptoKey = await crypto.subtle.importKey(
+    'raw', enc.encode(key), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']
+  );
+  const sig = await crypto.subtle.sign('HMAC', cryptoKey, enc.encode(message));
+  return [...new Uint8Array(sig)].map(b => b.toString(16).padStart(2, '0')).join('')
+}
+
+function randomKey(bytes = 32){
+  const buf = new Uint8Array(bytes);
+  crypto.getRandomValues(buf);
+  return [...buf].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function startRound() {
+  game.playerMove = null;
+  game.botMove = null;
+  game.result = null;
+  game.botMove = turnsArray[Math.floor(Math.random() * turnsArray.length)];
+  game.botKey = randomKey();
+
+  const message = game.botMove;
+  game.botCommit = await hmacHex(game.botKey, message);
+
+  commitText.textContent = game.botCommit;
+  resetSlot(playerField);
+  resetSlot(botField);
+
+  playerDoTurn();
+}
+
+function resetSlot(el) {
+  el.textContent = '';
+  el.classList.remove('opacity-15');
+}
 
 
 function render(){
@@ -95,11 +135,7 @@ function botDoTurn(){
   mainText.textContent = "Bot's turn, give me a second";
 
   setTimeout(() => {
-    const randomIndex = Math.floor(Math.random() * turnsArray.length);
-    const botMove = turnsArray[randomIndex];
-
-    game.botMove = botMove;
-    botField.textContent = botMove;
+    botField.textContent = game.botMove;
 
     botField.classList.remove('bg-[#EFEAE4]/30');
     botField.classList.add(
@@ -145,6 +181,8 @@ function resolveRound(){
     const resolveText = document.getElementById('resolveText');
     const playerMoveText = document.getElementById('playerMoveText');
     const botMoveText = document.getElementById('botMoveText');
+    const keyText = document.getElementById('keyText');
+    const dialogCommitText = document.getElementById('dialogCommitText');
 
     if(pMoveIndex === bMoveIndex){
       game.result = 'draw';
@@ -156,10 +194,12 @@ function resolveRound(){
       game.result = 'bot'
       resolveText.textContent = "You lost. What a pity :("
     }
+    playerMoveText.textContent = game.playerMove;
+    botMoveText.textContent = game.botMove;
+    keyText.textContent = game.botKey;
+    dialogCommitText.textContent = game.botCommit;
+
     resolveDialog.showModal();
-    game.playerMove = null;
-    game.botMove = null;
-    game.result = null
   }, 1000);
 }
 
@@ -195,10 +235,9 @@ field.addEventListener('drop', e => {
 })
 
 document.getElementById('againBtn').addEventListener('click', () => {
-  playerDoTurn();
+  startRound();
   resolveDialog.close();
 })
 
 render();
-playerDoTurn();
-
+startRound();
